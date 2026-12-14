@@ -1,8 +1,5 @@
 package inheritance;
 
-import lombok.Getter;
-
-@Getter
 public class Employee {
     private String name;
     private double baseSalary;
@@ -12,11 +9,19 @@ public class Employee {
         this.baseSalary = baseSalary;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public double getBaseSalary() {
+        return baseSalary;
+    }
+
     public double calculateSalary() {
         return baseSalary;
     }
 
     public String getDetails() {
-        return name + " (Employee) - Salary: " + calculateSalary();
+        return name + " (" + getClass().getSimpleName() + ") - Salary: " + calculateSalary();
     }
 }
