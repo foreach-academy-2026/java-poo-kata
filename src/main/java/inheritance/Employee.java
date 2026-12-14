@@ -17,6 +17,6 @@ public class Employee {
     }
 
     public String getDetails() {
-        return name + " (Employee) - Salary: " + calculateSalary();
+        return name + " (" + this.getClass().getSimpleName() + ") - Salary: " + calculateSalary();
     }
 }
