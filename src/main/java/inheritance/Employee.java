@@ -4,8 +4,8 @@ import lombok.Getter;
 
 @Getter
 public class Employee {
-    private String name;
-    private double baseSalary;
+    private final String name;
+    private final double baseSalary;
 
     public Employee(String name, double baseSalary) {
         this.name = name;
@@ -16,7 +16,12 @@ public class Employee {
         return baseSalary;
     }
 
+    protected String getRole() {
+        return "Employee";
+    }
+
     public String getDetails() {
-        return name + " (Employee) - Salary: " + calculateSalary();
+        // calculateSalary() et getRole() sont résolues dynamiquement (polymorphisme)
+        return name + " (" + getRole() + ") - Salary: " + calculateSalary();
     }
 }

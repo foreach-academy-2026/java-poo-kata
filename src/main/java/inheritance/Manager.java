@@ -3,22 +3,21 @@ package inheritance;
 import lombok.Getter;
 
 @Getter
-public class Manager {
-    private String name;
-    private double baseSalary;
-    private double bonus;
+public class Manager extends Employee {
+    private final double bonus;
 
     public Manager(String name, double baseSalary, double bonus) {
-        this.name = name;
-        this.baseSalary = baseSalary;
+        super(name, baseSalary);
         this.bonus = bonus;
     }
 
+    @Override
     public double calculateSalary() {
-        return baseSalary + bonus;
+        return getBaseSalary() + bonus;
     }
 
-    public String getDetails() {
-        return name + " (Manager) - Salary: " + calculateSalary();
+    @Override
+    protected String getRole() {
+        return "Manager";
     }
 }
